@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uy Market - O'zbekistonning Eng Yaxshi Uy Bozori</title>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ============================================
+           UY MARKET - PREMIUM REAL ESTATE WEBSITE CSS
+           ============================================ */
+
+        :root {
+            /* Colors */
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #1a1a1a;
+            --white: #ffffff;
+            --gold: #f39c12;
+            --text-light: #7f8c8d;
+            --border-color: #e0e0e0;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
+            --shadow-xl: 0 12px 48px rgba(0, 0, 0, 0.2);
+            
+            /* Transitions */
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.15s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Itim', cursive;
+            background-color: var(--white);
+            color: var(--primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        /* ============================================
+           HEADER & NAVIGATION
+           ============================================ */
+
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .navbar {
+            padding: var(--spacing-sm) 0;
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--spacing-lg);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            color: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-lg);
+            flex: 1;
+        }
+
+        .nav-link {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: var(--light);
+            border-radius: 50px;
+            padding: var(--spacing-sm) var(--spacing-md);
+            min-width: 250px;
+            transition: var(--transition);
+        }
+
+        .search-box:focus-within {
+            box-shadow: var(--shadow-md);
+            background: var(--white);
+            border: 2px solid var(--accent);
+        }
+
+        .search-box i {
+            color: var(--text-light);
+            margin-right: var(--spacing-sm);
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            color: var(--primary);
+            font-family: 'Itim', cursive;
+            font-size: 1rem;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-light);
+        }
+
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Itim', cursive;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            background: #c0392b;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            background: none;
+            border: none;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 600"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23667eea;stop-opacity:1" /><stop offset="100%" style="stop-color:%23764ba2;stop-opacity:1" /></linearGradient></defs><rect fill="url(%23grad)" width="1400" height="600"/><circle cx="200" cy="100" r="80" fill="rgba(255,255,255,0.1)"/><circle cx="1200" cy="500" r="150" fill="rgba(255,255,255,0.05)"/><path d="M0 400 Q350 300 700 400 T1400 400 L1400 600 L0 600" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            color: var(--white);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: var(--spacing-md);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: var(--spacing-lg);
+            opacity: 0.95;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-search {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+            background: var(--white);
+            padding: var(--spacing-sm);
+            border-radius: 50px;
+            box-shadow: var(--shadow-xl);
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-search input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: var(--spacing-sm) var(--spacing-md);
+            font-family: 'Itim', cursive;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .hero-search input::placeholder {
+            color: var(--text-light);
+        }
+
+        .hero-search button {
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Itim', cursive;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .hero-search button:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* ============================================
+           FILTER PANEL
+           ============================================ */
+
+        .filter-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: flex-end;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .filter-panel.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .filter-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            padding: var(--spacing-lg);
+            overflow-y: auto;
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .filter-header h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .close-filter {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .close-filter:hover {
+            color: var(--secondary);
+            transform: rotate(90deg);
+        }
+
+        .filter-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Itim', cursive;
+            font-size: 1rem;
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--light);
+        }
+
+        .filter-group select:hover,
+        .filter-group select:focus {
+            border-color: var(--accent);
+            background: var(--white);
+            outline: none;
+        }
+
+        .apply-filter,
+        .reset-filter {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Itim', cursive;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: var(--spacing-md);
+            transition: var(--transition);
+        }
+
+        .apply-filter {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .apply-filter:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .reset-filter {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .reset-filter:hover {
+            background: var(--border-color);
+        }
+
+        /* ============================================
+           SECTIONS STYLING
+           ============================================ */
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: var(--spacing-sm);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-top: var(--spacing-md);
+        }
+
+        /* ============================================
+           DISTRICTS SECTION
+           ============================================ */
+
+        .districts-section {
+            padding: var(--spacing-xl) 0;
+            background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .districts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .district-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .district-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .district-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .district-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .district-card:hover .district-image::after {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .district-info {
+            padding: var(--spacing-lg);
+            position: relative;
+            z-index: 2;
+        }
+
+        .district-info h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .district-count {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .district-count i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        /* ============================================
+           PROPERTIES SECTION
+           ============================================ */
+
+        .properties-section {
+            padding: var(--spacing-xl) 0;
+        }
+
+        .sort-options {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .sort-btn {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 2px solid var(--border-color);
+            background: var(--white);
+            color: var(--primary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Itim', cursive;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .sort-btn:hover,
+        .sort-btn.active {
+            background: var(--secondary);
+            color: var(--white);
+            border-color: var(--secondary);
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .property-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .property-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            transition: var(--transition);
+            z-index: 10;
+            box-shadow: var(--shadow-md);
+        }
+
+        .favorite-btn:hover {
+            background: var(--secondary);
+            color: var(--white);
+            transform: scale(1.15);
+        }
+
+        .favorite-btn.active {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .price-badge {
+            position: absolute;
+            top: var(--spacing-md);
+            left: var(--spacing-md);
+            background: var(--secondary);
+            color: var(--white);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            z-index: 5;
+            box-shadow: var(--shadow-md);
+        }
+
+        .property-body {
+            padding: var(--spacing-lg);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .property-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: var(--spacing-sm);
+            font-weight: bold;
+        }
+
+        .property-district {
+            color: var(--accent);
+            font-size: 0.95rem;
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .property-district i {
+            color: var(--accent);
+        }
+
+        .property-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.5;
+        }
+
+        .property-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            padding: var(--spacing-md) 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: 0.95rem;
+            color: var(--primary);
+        }
+
+        .feature i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            min-width: 20px;
+        }
+
+        .property-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .property-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .details-btn {
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Itim', cursive;
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+
+        .details-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ============================================
+           ABOUT SECTION
+           ============================================ */
+
+        .about-section {
+            padding: var(--spacing-xl) 0;
+            background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        .feature-item {
+            display: flex;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            transform: translateX(8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-item i {
+            font-size: 2rem;
+            color: var(--secondary);
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .feature-item h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .feature-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ============================================
+           CONTACT SECTION
+           ============================================ */
+
+        .contact-section {
+            padding: var(--spacing-xl) 0;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: var(--spacing-lg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Itim', cursive;
+            font-size: 1rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: var(--text-light);
+        }
+
+        .submit-btn {
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Itim', cursive;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        .info-item {
+            display: flex;
+            gap: var(--spacing-md);
+            padding: var(--spacing-lg);
+            background: var(--light);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .info-item:hover {
+            transform: translateX(8px);
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .info-item i {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .info-item h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: var(--spacing-xs);
+            margin-top: 0;
+        }
+
+        .info-item p {
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+
+        .footer {
+            background: linear-gradient(135deg, var(--primary), #34495e);
+            color: var(--white);
+            padding: var(--spacing-xl) 0 var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-section h4 {
+            font-size: 1.3rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--gold);
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--gold);
+            padding-left: var(--spacing-sm);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ============================================
+           MODAL
+           ============================================ */
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-lg);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 16px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .modal-close {
+            position: sticky;
+            top: 0;
+            right: 0;
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 10;
+            margin: var(--spacing-md) var(--spacing-md) 0 0;
+            margin-left: auto;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: #c0392b;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: var(--spacing-lg);
+        }
+
+        .property-gallery {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .property-details-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        .property-details-text h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .property-details-price {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            font-weight: bold;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .property-details-text p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .details-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+            padding: var(--spacing-lg) 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .details-feature {
+            display: flex;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md);
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .details-feature i {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            min-width: 25px;
+        }
+
+        .details-feature div {
+            flex: 1;
+        }
+
+        .details-feature h4 {
+            font-size: 0.95rem;
+            color: var(--primary);
+            margin: 0 0 4px 0;
+        }
+
+        .details-feature p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .details-sidebar {
+            background: var(--light);
+            padding: var(--spacing-lg);
+            border-radius: 12px;
+            height: fit-content;
+        }
+
+        .details-sidebar h4 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-item i {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            min-width: 25px;
+        }
+
+        .contact-item p {
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .contact-btn {
+            width: 100%;
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Itim', cursive;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: var(--spacing-md);
+            transition: var(--transition);
+        }
+
+        .contact-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            margin-top: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.3rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--border-color);
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 var(--spacing-md);
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .properties-grid,
+            .districts-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .about-content,
+            .contact-content,
+            .property-details-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--white);
+                padding: var(--spacing-lg);
+                gap: var(--spacing-md);
+                box-shadow: var(--shadow-md);
+            }
+            
+            .search-box {
+                min-width: unset;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .hero-search {
+                flex-direction: column;
+            }
+            
+            .filter-content {
+                max-width: 100%;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .properties-grid,
+            .districts-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .property-image,
+            .district-image {
+                height: 150px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+            
+            .property-details-text h2 {
+                font-size: 1.5rem;
+            }
+            
+            .details-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-container {
+                flex-wrap: wrap;
+                gap: var(--spacing-sm);
+            }
+            
+            .header-actions {
+                flex-direction: column;
+                width: 100%;
+                gap: var(--spacing-sm);
+            }
+            
+            .search-box {
+                flex: 1;
+                min-width: 100%;
+            }
+            
+            .logo {
+                font-size: 1.4rem;
+            }
+            
+            .hero {
+                height: 300px;
+            }
+            
+            .hero-title {
+                font-size: 1.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 0.95rem;
+                margin-bottom: var(--spacing-sm);
+            }
+            
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .section-header h2::after {
+                width: 60px;
+            }
+            
+            .properties-grid,
+            .districts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .property-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .sort-options {
+                gap: var(--spacing-sm);
+            }
+            
+            .sort-btn {
+                padding: var(--spacing-xs) var(--spacing-sm);
+                font-size: 0.9rem;
+            }
+            
+            .modal-content {
+                border-radius: 12px;
+                margin: var(--spacing-lg);
+            }
+            
+            .property-gallery {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <div class="logo">
+                    <i class="fas fa-home"></i>
+                    <span>Uy Market</span>
+                </div>
+                
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link">Bosh sahifa</a></li>
+                    <li><a href="#properties" class="nav-link">Uylar</a></li>
+                    <li><a href="#districts" class="nav-link">Tumanlar</a></li>
+                    <li><a href="#about" class="nav-link">Biz haqimizda</a></li>
+                    <li><a href="#contact" class="nav-link">Bog'lanish</a></li>
+                </ul>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Uy yoki tuman qidirish...">
+                    </div>
+                    <button class="filter-btn" id="filterBtn">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>Filtr</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">O'zingizga mos uy toping</h1>
+            <p class="hero-subtitle">Millionlab uy va kvartiralar orasidan o'zingizga eng mos bo'lganini tanlang</p>
+            <div class="hero-search">
+                <input type="text" id="heroSearch" placeholder="Uy nomi yoki tuman bo'yicha qidirish...">
+                <button id="heroSearchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- Filter Panel -->
+    <div class="filter-panel" id="filterPanel">
+        <div class="filter-content">
+            <div class="filter-header">
+                <h3>Filtrlash</h3>
+                <button class="close-filter" id="closeFilter"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="filter-group">
+                <label>Tuman</label>
+                <select id="districtFilter">
+                    <option value="">Barcha tumanlar</option>
+                    <option value="Yunusobod">Yunusobod</option>
+                    <option value="Chilonzor">Chilonzor</option>
+                    <option value="Mirzo Ulugbek">Mirzo Ulugbek</option>
+                    <option value="Shayxontohur">Shayxontohur</option>
+                    <option value="Yakkasaroy">Yakkasaroy</option>
+                    <option value="Sergeli">Sergeli</option>
+                    <option value="Bektemir">Bektemir</option>
+                    <option value="Olmazor">Olmazor</option>
+                    <option value="Uchtepa">Uchtepa</option>
+                    <option value="Yashnobod">Yashnobod</option>
+                    <option value="Mirobod">Mirobod</option>
+                    <option value="Yangihayot">Yangihayot</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label>Narx bo'yicha saralash</label>
+                <select id="priceSort">
+                    <option value="">Tanlang</option>
+                    <option value="low-high">Kam dan ko'p ga</option>
+                    <option value="high-low">Ko'p dan kam ga</option>
+                </select>
+            </div>
+            
+            <button class="apply-filter" id="applyFilter">Qo'llash</button>
+            <button class="reset-filter" id="resetFilter">Qayta tiklash</button>
+        </div>
+    </div>
+
+    <!-- Districts Section -->
+    <section class="districts-section" id="districts">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tashkent Tumanları</h2>
+                <p>Eng mashhur tumanlarni o'rganib ko'ring</p>
+            </div>
+            
+            <div class="districts-grid" id="districtsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+    <section class="properties-section" id="properties">
+        <div class="container">
+            <div class="section-header">
+                <h2>Eng yangi uylar</h2>
+                <p>Qo'shimcha filtrlash opsiyalari</p>
+            </div>
+            
+            <div class="sort-options">
+                <button class="sort-btn active" data-sort="newest">Eng yangi</button>
+                <button class="sort-btn" data-sort="price-low">Narx (Kam)</button>
+                <button class="sort-btn" data-sort="price-high">Narx (Ko'p)</button>
+            </div>
+            
+            <div class="properties-grid" id="propertiesGrid"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Biz haqimizda</h2>
+                    <p>Uy Market - O'zbekistonning eng ishonchli va yaxshi uy bozori. Biz 10 yildan ortiq vaqt davomida millionlab insonning orzusini amalga oshirgan uyni topishida yordam berdik.</p>
+                    <p>Bizning platformamizda siz barcha tumanlar, qo'shni shaharlar va viloyatlardagi eng yaxshi uylarni topishingiz mumkin. Bizning mutaxassislari sizga to'liq qo'llab-quvvatlash berib turadi.</p>
+                </div>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>Ishonchli</h4>
+                            <p>Barcha e'lonlar tekshirilgan va tasdiqlangan</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <h4>Sifatli</h4>
+                            <p>Eng yaxshi uylar va profesional xizmat</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-headset"></i>
+                        <div>
+                            <h4>24/7 Qo'llab-quvvatlash</h4>
+                            <p>Har doim sizning savollarga javob berishga tayyorimiz</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Biz bilan bog'lanish</h2>
+                <p>Savollaringiz bo'lsa, biz yo'lda turibmiz</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <input type="text" placeholder="Ismingiz" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="tel" placeholder="Telefon" required>
+                        <textarea placeholder="Xabaringiz..." rows="5" required></textarea>
+                        <button type="submit" class="submit-btn">Yuborish</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Telefon</h4>
+                            <p>+998 90 123 45 67</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@uymarket.uz</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Manzil</h4>
+                            <p>Toshkent shahar, Mirobod tumani</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Ish vaqti</h4>
+                            <p>09:00 - 18:00 (Dushanba-Juma)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Uy Market</h4>
+                    <p>O'zbekistonning eng yaxshi uy bozori</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Havolalar</h4>
+                    <ul>
+                        <li><a href="#home">Bosh sahifa</a></li>
+                        <li><a href="#properties">Uylar</a></li>
+                        <li><a href="#districts">Tumanlar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Ijtimoiy tarmoqlar</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Uy Market. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Property Details Modal -->
+    <div class="modal" id="propertyModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // Sample Property Data (50 properties)
+        const properties = [
+            { id: 1, title: "Zamonaviy Uy Yunusobod Tumani", price: 450000000, priceUSD: 45000, district: "Yunusobod", rooms: 3, size: 120, description: "Zamonaviy dizaynga ega, shiftli uy. Suvli, gazli, elektr barcha kommunikatsiyalari bor.", address: "Yunusobod tumani, O'z ko'chasi", phone: "+998 90 123 45 67", features: ["WiFi", "Garaj", "Balkon", "Oshxona"] },
+            { id: 2, title: "Yoshlar Uy Kompleksi", price: 320000000, priceUSD: 32000, district: "Chilonzor", rooms: 2, size: 85, description: "Yoshlar uchun ideal bo'lgan, arzon narxga uy. Barcha asosiy narsalar bor.", address: "Chilonzor tumani, Sh.Rashidov ko'chasi", phone: "+998 91 234 56 78", features: ["Lift", "Xavf xavfsizligi", "Balkon", "Shiftli"] },
+            { id: 3, title: "Premium Oila Uy", price: 680000000, priceUSD: 68000, district: "Mirzo Ulugbek", rooms: 4, size: 160, description: "Oila uchun katta uy, ko'p xonali, barcha asosiy narsalar bor va yangi.", address: "Mirzo Ulugbek tumani, Buyuk ipak yo'li", phone: "+998 92 345 67 89", features: ["Sahlasi bilan", "Garaj", "Tark xonasi", "Balkon"] },
+            { id: 4, title: "Shayxontohur Yarim Tayyoq", price: 520000000, priceUSD: 52000, district: "Shayxontohur", rooms: 3, size: 130, description: "Shayxontohur tumani markazida joylashgan, ko'l ko'rinishi bilan uy.", address: "Shayxontohur tumani, Zarqaynar ko'chasi", phone: "+998 93 456 78 90", features: ["Ko'l ko'rinishi", "Garaj", "Modern dizayn", "Balkon"] },
+            { id: 5, title: "Yakkasaroy Brendli Uy", price: 580000000, priceUSD: 58000, district: "Yakkasaroy", rooms: 4, size: 145, description: "Yakkasaroy tumani fargonada, yuqori komfortdagi uy. Barcha narsasi yangi.", address: "Yakkasaroy tumani, Amir Temur ko'chasi", phone: "+998 94 567 89 01", features: ["Sahlasi bilan", "Garaj", "2 balkon", "Qisqichadan"] },
+            { id: 6, title: "Sergeli Yangi Uy", price: 380000000, priceUSD: 38000, district: "Sergeli", rooms: 3, size: 100, description: "Sergeli tumani yangi binosi, qulay narxga. Yosh oilalar uchun ideal.", address: "Sergeli tumani, Furqat ko'chasi", phone: "+998 95 678 90 12", features: ["Lift", "Modern", "Balkon", "Qisqichadan"] },
+            { id: 7, title: "Bektemir Oilali Uy", price: 410000000, priceUSD: 41000, district: "Bektemir", rooms: 3, size: 125, description: "Bektemir tumani, qulay joy, melani yonida. Barcha kommunikatsiya bor.", address: "Bektemir tumani, Muqimi ko'chasi", phone: "+998 96 789 01 23", features: ["Sahlasi", "Garaj", "Balkon", "Xavfsizlik"] },
+            { id: 8, title: "Olmazor Zamonaviy", price: 490000000, priceUSD: 49000, district: "Olmazor", rooms: 3, size: 118, description: "Olmazor tumani, zamonaviy ta'mirlash, barcha narsasi yangi va oson.", address: "Olmazor tumani, Universitet ko'chasi", phone: "+998 97 890 12 34", features: ["Yangi ta'mirlash", "WiFi", "Balkon", "Qisqichadan"] },
+            { id: 9, title: "Uchtepa Komfortabli", price: 450000000, priceUSD: 45000, district: "Uchtepa", rooms: 3, size: 115, description: "Uchtepa tumani markazida, qulay narx, yosh oilalar uchun.", address: "Uchtepa tumani, Qoshtepa ko'chasi", phone: "+998 98 901 23 45", features: ["Lift", "Xavfsizlik", "Balkon", "Modern"] },
+            { id: 10, title: "Yashnobod Oila Kompleksi", price: 520000000, priceUSD: 52000, district: "Yashnobod", rooms: 4, size: 140, description: "Yashnobod tumani, oila uchun ideal, ko'p xonali va komfortabli.", address: "Yashnobod tumani, Abdulla Qodiriy ko'chasi", phone: "+998 99 012 34 56", features: ["Sahlasi", "Garaj", "2 balkon", "Xavfsizlik"] },
+            { id: 11, title: "Mirobod Markeziy", price: 380000000, priceUSD: 38000, district: "Mirobod", rooms: 2, size: 90, description: "Mirobod tumani markazida, arzon narxga uy. Yosh yoshlar uchun.", address: "Mirobod tumani, Qobuljon ko'chasi", phone: "+998 90 111 22 33", features: ["Lift", "Balkon", "Qisqichadan", "WiFi"] },
+            { id: 12, title: "Yangihayot Zamonaviy", price: 410000000, priceUSD: 41000, district: "Yangihayot", rooms: 3, size: 110, description: "Yangihayot tumani, yangi binoda, barcha asosiy joylar yonida.", address: "Yangihayot tumani, Xurshida ko'chasi", phone: "+998 90 222 33 44", features: ["Yangi bino", "Xavfsizlik", "Balkon", "Lift"] },
+            { id: 13, title: "Luxury Uy Yunusobod", price: 750000000, priceUSD: 75000, district: "Yunusobod", rooms: 4, size: 180, description: "Yunusobod tumani, premium komfortda luxury uy. Barcha narsasi yangi.", address: "Yunusobod tumani, Murad ko'chasi", phone: "+998 90 333 44 55", features: ["Luxury", "Sahlasi bilan", "Garaj", "3 balkon"] },
+            { id: 14, title: "Chilonzor Brendli", price: 590000000, priceUSD: 59000, district: "Chilonzor", rooms: 4, size: 150, description: "Chilonzor tumani, brendli bino, qulay narxga. Oila uchun ideal.", address: "Chilonzor tumani, Temiryuzboshi ko'chasi", phone: "+998 90 444 55 66", features: ["Brendli bino", "Xavfsizlik", "Garaj", "2 balkon"] },
+            { id: 15, title: "Mirzo Ulugbek Yangi", price: 470000000, priceUSD: 47000, district: "Mirzo Ulugbek", rooms: 3, size: 122, description: "Mirzo Ulugbek tumani, yangi ta'mirlangan, barcha narsasi hozirlashgan.", address: "Mirzo Ulugbek tumani, Qo'quon ko'chasi", phone: "+998 90 555 66 77", features: ["Yangi ta'mirlash", "Balkon", "Qisqichadan", "WiFi"] },
+            { id: 16, title: "Shayxontohur Premium", price: 620000000, priceUSD: 62000, district: "Shayxontohur", rooms: 4, size: 155, description: "Shayxontohur tumani, premium segmentda uy. Barcha komunikatsiya bor.", address: "Shayxontohur tumani, Iqboljon ko'chasi", phone: "+998 90 666 77 88", features: ["Premium", "Sahlasi", "Garaj", "Xavfsizlik"] },
+            { id: 17, title: "Yakkasaroy Zamonaviy", price: 480000000, priceUSD: 48000, district: "Yakkasaroy", rooms: 3, size: 128, description: "Yakkasaroy tumani, zamonaviy dizayn, qulay joy.", address: "Yakkasaroy tumani, Oybek ko'chasi", phone: "+998 90 777 88 99", features: ["Zamonaviy", "Balkon", "Lift", "WiFi"] },
+            { id: 18, title: "Sergeli Komfortabli", price: 350000000, priceUSD: 35000, district: "Sergeli", rooms: 2, size: 88, description: "Sergeli tumani, komfortabli uy, arzon narxda. Yosh oilalar uchun.", address: "Sergeli tumani, Ahmad Donish ko'chasi", phone: "+998 90 888 99 00", features: ["Arzon", "Balkon", "Qisqichadan", "Lift"] },
+            { id: 19, title: "Bektemir Qulay", price: 420000000, priceUSD: 42000, district: "Bektemir", rooms: 3, size: 132, description: "Bektemir tumani, qulay joy, barcha asosiy narsalar yonida.", address: "Bektemir tumani, Rustam Qobulov ko'chasi", phone: "+998 90 999 11 22", features: ["Qulay joy", "Garaj", "Balkon", "Xavfsizlik"] },
+            { id: 20, title: "Olmazor Brendli", price: 510000000, priceUSD: 51000, district: "Olmazor", rooms: 3, size: 135, description: "Olmazor tumani, brendli binoda, barcha narsasi yangi.", address: "Olmazor tumani, Mirza Ulugbek ko'chasi", phone: "+998 90 100 22 33", features: ["Brendli", "Xavfsizlik", "Balkon", "WiFi"] },
+            { id: 21, title: "Uchtepa Premium", price: 550000000, priceUSD: 55000, district: "Uchtepa", rooms: 4, size: 142, description: "Uchtepa tumani, premium uy, oila uchun ideal.", address: "Uchtepa tumani, Shahrisabz ko'chasi", phone: "+998 90 200 33 44", features: ["Premium", "Sahlasi", "Garaj", "2 balkon"] },
+            { id: 22, title: "Yashnobod Yangi", price: 430000000, priceUSD: 43000, district: "Yashnobod", rooms: 3, size: 120, description: "Yashnobod tumani, yangi ta'mirlangan, komfortabli uy.", address: "Yashnobod tumani, Ibn Sino ko'chasi", phone: "+998 90 300 44 55", features: ["Yangi", "Balkon", "Lift", "WiFi"] },
+            { id: 23, title: "Mirobod Zamonaviy", price: 390000000, priceUSD: 39000, district: "Mirobod", rooms: 3, size: 105, description: "Mirobod tumani, zamonaviy dizayn, qulay narxga.", address: "Mirobod tumani, Andijon ko'chasi", phone: "+998 90 400 55 66", features: ["Zamonaviy", "Balkon", "Qisqichadan", "WiFi"] },
+            { id: 24, title: "Yangihayot Komfortabli", price: 440000000, priceUSD: 44000, district: "Yangihayot", rooms: 3, size: 125, description: "Yangihayot tumani, komfortabli uy, yosh oilalar uchun.", address: "Yangihayot tumani, Navoiy ko'chasi", phone: "+998 90 500 66 77", features: ["Komfortabli", "Garaj", "Balkon", "Xavfsizlik"] },
+            { id: 25, title: "Yunusobod Oila", price: 500000000, priceUSD: 50000, district: "Yunusobod", rooms: 4, size: 138, description: "Yunusobod tumani, oila uchun ideal, barcha narsasi yangi.", address: "Yunusobod tumani, Toshtepa ko'chasi", phone: "+998 90 600 77 88", features: ["Oila", "Sahlasi", "Garaj", "2 balkon"] },
+            { id: 26, title: "Chilonzor Zamonaviy", price: 460000000, priceUSD: 46000, district: "Chilonzor", rooms: 3, size: 128, description: "Chilonzor tumani, zamonaviy uy, qulay joy.", address: "Chilonzor tumani, Ahmad Monavvar ko'chasi", phone: "+998 90 700 88 99", features: ["Zamonaviy", "Balkon", "Lift", "WiFi"] },
+            { id: 27, title: "Mirzo Ulugbek Luxury", price: 700000000, priceUSD: 70000, district: "Mirzo Ulugbek", rooms: 5, size: 170, description: "Mirzo Ulugbek tumani, luxury uy, barcha asosiy narsalar bor.", address: "Mirzo Ulugbek tumani, Pushkin ko'chasi", phone: "+998 90 800 99 00", features: ["Luxury", "Sahlasi", "Garaj", "3 balkon"] },
+            { id: 28, title: "Shayxontohur Yangi", price: 470000000, priceUSD: 47000, district: "Shayxontohur", rooms: 3, size: 120, description: "Shayxontohur tumani, yangi bino, barcha narsasi hozirlashgan.", address: "Shayxontohur tumani, Sadriddin Ayni ko'chasi", phone: "+998 90 900 00 11", features: ["Yangi", "Balkon", "Qisqichadan", "WiFi"] },
+            { id: 29, title: "Yakkasaroy Komfortabli", price: 430000000, priceUSD: 43000, district: "Yakkasaroy", rooms: 3, size: 118, description: "Yakkasaroy tumani, komfortabli uy, yosh oilalar uchun.", address: "Yakkasaroy tumani, Taras Shevchenko ko'chasi", phone: "+998 90 100 11 22", features: ["Komfortabli", "Garaj", "Balkon", "Lift"] },
+            { id: 30, title: "Sergeli Brendli", price: 370000000, priceUSD: 37000, district: "Sergeli", rooms: 3, size: 100, description: "Sergeli tumani, brendli bino, arzon narxga.", address: "Sergeli tumani, Ismatjon ko'chasi", phone: "+998 90 200 22 33", features: ["Brendli", "Balkon", "Lift", "WiFi"] },
+            { id: 31, title: "Bektemir Premium", price: 530000000, priceUSD: 53000, district: "Bektemir", rooms: 4, size: 145, description: "Bektemir tumani, premium uy, oila uchun ideal.", address: "Bektemir tumani, Islom Karimov ko'chasi", phone: "+998 90 300 33 44", features: ["Premium", "Sahlasi", "Garaj", "2 balkon"] },
+            { id: 32, title: "Olmazor Komfortabli", price: 420000000, priceUSD: 42000, district: "Olmazor", rooms: 3, size: 115, description: "Olmazor tumani, komfortabli uy, qulay joy.", address: "Olmazor tumani, Muxammed Xorazmiy ko'chasi", phone: "+998 90 400 44 55", features: ["Komfortabli", "Balkon", "Qisqichadan", "WiFi"] },
+            { id: 33, title: "Uchtepa Zamonaviy", price: 460000000, priceUSD: 46000, district: "Uchtepa", rooms: 3, size: 125, description: "Uchtepa tumani, zamonaviy uy, barcha narsasi yangi.", address: "Uchtepa tumani, Abdullaxon Jaloliddin ko'chasi", phone: "+998 90 500 55 66", features: ["Zamonaviy", "Garaj", "Balkon", "Lift"] },
+            { id: 34, title: "Yashnobod Brendli", price: 480000000, priceUSD: 48000, district: "Yashnobod", rooms: 3, size: 130, description: "Yashnobod tumani, brendli binoda, barcha narsasi yangi.", address: "Yashnobod tumani, Anvar ko'chasi", phone: "+998 90 600 66 77", features: ["Brendli", "Xavfsizlik", "Balkon", "WiFi"] },
+            { id: 35, title: "Mirobod Premium", price: 450000000, priceUSD: 45000, district: "Mirobod", rooms: 3, size: 120, description: "Mirobod tumani, premium segmentda uy.", address: "Mirobod tumani, Qaxqajon ko'chasi", phone: "+998 90 700 77 88", features: ["Premium", "Balkon", "Lift", "WiFi"] },
+            { id: 36, title: "Yangihayot Zamonaviy", price: 410000000, priceUSD: 41000, district: "Yangihayot", rooms: 3, size: 112, description: "Yangihayot tumani, zamonaviy dizayn, qulay narxga.", address: "Yangihayot tumani, Taqiy Muhammad ko'chasi", phone: "+998 90 800 88 99", features: ["Zamonaviy", "Balkon", "Qisqichadan", "WiFi"] },
+            { id: 37, title: "Yunusobod Zamonaviy", price: 490000000, priceUSD: 49000, district: "Yunusobod", rooms: 3, size: 130, description: "Yunusobod tumani, zamonaviy uy, barcha narsasi yangi.", address: "Yunusobod tumani, Askiya ko'chasi", phone: "+998 90 900 99 00", features: ["Zamonaviy", "Garaj", "Balkon", "Lift"] },
+            { id: 38, title: "Chilonzor Komfortabli", price: 400000000, priceUSD: 40000, district: "Chilonzor", rooms: 3, size: 108, description: "Chilonzor tumani, komfortabli uy, yosh oilalar uchun.", address: "Chilonzor tumani, Usmon Nosir ko'chasi", phone: "+998 90 100 00 11", features: ["Komfortabli", "Balkon", "Lift", "WiFi"] },
+            { id: 39, title: "Mirzo Ulugbek Komfortabli", price: 440000000, priceUSD: 44000, district: "Mirzo Ulugbek", rooms: 3, size: 118, description: "Mirzo Ulugbek tumani, komfortabli uy, qulay joy.", address: "Mirzo Ulugbek tumani, Jalol Iqbol ko'chasi", phone: "+998 90 200 11 22", features: ["Komfortabli", "Garaj", "Balkon", "WiFi"] },
+            { id: 40, title: "Shayxontohur Komfortabli", price: 430000000, priceUSD: 43000, district: "Shayxontohur", rooms: 3, size: 122, description: "Shayxontohur tumani, komfortabli uy, oila uchun.", address: "Shayxontohur tumani, Abdullabay Qoshbekov ko'chasi", phone: "+998 90 300 22 33", features: ["Komfortabli", "Balkon", "Lift", "WiFi"] },
+            { id: 41, title: "Yakkasaroy Premium", price: 520000000, priceUSD: 52000, district: "Yakkasaroy", rooms: 4, size: 140, description: "Yakkasaroy tumani, premium uy, oila uchun.", address: "Yakkasaroy tumani, Mirza Muhammad Haidar Dughlat ko'chasi", phone: "+998 90 400 33 44", features: ["Premium", "Sahlasi", "Garaj", "2 balkon"] },
+            { id: 42, title: "Sergeli Premium", price: 400000000, priceUSD: 40000, district: "Sergeli", rooms: 3, size: 110, description: "Sergeli tumani, premium uy, yosh oilalar uchun.", address: "Sergeli tumani, Bobojon ko'chasi", phone: "+998 90 500 44 55", features: ["Premium", "Balkon", "Lift", "WiFi"] },
+            { id: 43, title: "Bektemir Zamonaviy", price: 440000000, priceUSD: 44000, district: "Bektemir", rooms: 3, size: 120, description: "Bektemir tumani, zamonaviy uy, barcha narsasi yangi.", address: "Bektemir tumani, Vahidjon ko'chasi", phone: "+998 90 600 55 66", features: ["Zamonaviy", "Garaj", "Balkon", "WiFi"] },
+            { id: 44, title: "Olmazor Premium", price: 500000000, priceUSD: 50000, district: "Olmazor", rooms: 4, size: 135, description: "Olmazor tumani, premium uy, oila uchun ideal.", address: "Olmazor tumani, Humra ko'chasi", phone: "+998 90 700 66 77", features: ["Premium", "Sahlasi", "Garaj", "Balkon"] },
+            { id: 45, title: "Uchtepa Komfortabli", price: 410000000, priceUSD: 41000, district: "Uchtepa", rooms: 3, size: 115, description: "Uchtepa tumani, komfortabli uy, qulay joy.", address: "Uchtepa tumani, Zokirjon ko'chasi", phone: "+998 90 800 77 88", features: ["Komfortabli", "Balkon", "Lift", "WiFi"] },
+            { id: 46, title: "Yashnobod Komfortabli", price: 420000000, priceUSD: 42000, district: "Yashnobod", rooms: 3, size: 118, description: "Yashnobod tumani, komfortabli uy, yosh oilalar uchun.", address: "Yashnobod tumani, Amin ko'chasi", phone: "+998 90 900 88 99", features: ["Komfortabli", "Garaj", "Balkon", "WiFi"] },
+            { id: 47, title: "Mirobod Komfortabli", price: 400000000, priceUSD: 40000, district: "Mirobod", rooms: 3, size: 105, description: "Mirobod tumani, komfortabli uy, qulay narxga.", address: "Mirobod tumani, Usmon Nursoti ko'chasi", phone: "+998 90 100 99 00", features: ["Komfortabli", "Balkon", "Qisqichadan", "WiFi"] },
+            { id: 48, title: "Yangihayot Komfortabli", price: 430000000, priceUSD: 43000, district: "Yangihayot", rooms: 3, size: 120, description: "Yangihayot tumani, komfortabli uy, oila uchun.", address: "Yangihayot tumani, Firdavsi ko'chasi", phone: "+998 90 200 00 11", features: ["Komfortabli", "Garaj", "Balkon", "Lift"] },
+            { id: 49, title: "Yunusobod Komfortabli", price: 450000000, priceUSD: 45000, district: "Yunusobod", rooms: 3, size: 125, description: "Yunusobod tumani, komfortabli uy, qulay joy.", address: "Yunusobod tumani, Bog'bon ko'chasi", phone: "+998 90 300 11 22", features: ["Komfortabli", "Balkon", "Lift", "WiFi"] },
+            { id: 50, title: "Chilonzor Premium", price: 550000000, priceUSD: 55000, district: "Chilonzor", rooms: 4, size: 145, description: "Chilonzor tumani, premium uy, oila uchun ideal.", address: "Chilonzor tumani, Samarqand ko'chasi", phone: "+998 90 400 22 33", features: ["Premium", "Sahlasi", "Garaj", "2 balkon"] }
+        ];
+
+        // Districts Data
+        const districts = [
+            { name: "Yunusobod", count: 5 },
+            { name: "Chilonzor", count: 5 },
+            { name: "Mirzo Ulugbek", count: 4 },
+            { name: "Shayxontohur", count: 4 },
+            { name: "Yakkasaroy", count: 4 },
+            { name: "Sergeli", count: 4 },
+            { name: "Bektemir", count: 4 },
+            { name: "Olmazor", count: 4 },
+            { name: "Uchtepa", count: 4 },
+            { name: "Yashnobod", count: 4 },
+            { name: "Mirobod", count: 4 },
+            { name: "Yangihayot", count: 4 }
+        ];
+
+        let filteredProperties = [...properties];
+        let favorites = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderDistricts();
+            renderProperties(properties);
+            attachEventListeners();
+            loadFavorites();
+        });
+
+        function renderDistricts() {
+            const grid = document.getElementById('districtsGrid');
+            grid.innerHTML = districts.map((district, index) => `
+                <div class="district-card" style="animation-delay: ${index * 0.1}s">
+                    <div class="district-image">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="district-info">
+                        <h3>${district.name}</h3>
+                        <div class="district-count">
+                            <i class="fas fa-home"></i>
+                            <span>${district.count} ta uy</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.querySelectorAll('.district-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const districtName = this.querySelector('h3').textContent;
+                    document.getElementById('districtFilter').value = districtName;
+                    applyFilters();
+                    document.getElementById('filterPanel').classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+        }
+
+        function renderProperties(propsToRender) {
+            const grid = document.getElementById('propertiesGrid');
+            
+            if (propsToRender.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <h3>Uy topilmadi</h3>
+                            <p>Sizning qidiruvingiz bo'yicha uy topilmadi. Boshqa filtrlarni sinab ko'ring.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = propsToRender.map((prop, index) => `
+                <div class="property-card" style="animation-delay: ${(index % 6) * 0.1}s">
+                    <div class="property-image">
+                        <button class="favorite-btn ${favorites.includes(prop.id) ? 'active' : ''}" data-id="${prop.id}">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <div class="price-badge">${formatPrice(prop.price)}</div>
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="property-body">
+                        <h3 class="property-title">${prop.title}</h3>
+                        <div class="property-district">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${prop.district}</span>
+                        </div>
+                        <p class="property-description">${prop.description}</p>
+                        <div class="property-features">
+                            <div class="feature">
+                                <i class="fas fa-door-open"></i>
+                                <span>${prop.rooms} xona</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>${prop.size} m²</span>
+                            </div>
+                        </div>
+                        <div class="property-footer">
+                            <div class="property-price">${prop.priceUSD}k $</div>
+                            <button class="details-btn" data-id="${prop.id}">Batafsil ko'rish</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            attachPropertyEventListeners();
+        }
+
+        function attachEventListeners() {
+            document.getElementById('searchInput').addEventListener('input', handleSearch);
+            document.getElementById('heroSearch').addEventListener('input', handleSearch);
+            document.getElementById('heroSearchBtn').addEventListener('click', () => {
+                document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            document.getElementById('filterBtn').addEventListener('click', () => {
+                document.getElementById('filterPanel').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            document.getElementById('closeFilter').addEventListener('click', closeFilterPanel);
+            document.getElementById('filterPanel').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('filterPanel')) {
+                    closeFilterPanel();
+                }
+            });
+            
+            document.getElementById('applyFilter').addEventListener('click', applyFilters);
+            document.getElementById('resetFilter').addEventListener('click', resetFilters);
+            
+            document.querySelectorAll('.sort-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    sortProperties(this.dataset.sort);
+                });
+            });
+            
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                });
+            });
+            
+            document.getElementById('contactForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Xabaringiz uchun rahmat! Biz tez orada sizga bog\'lanamiz.');
+                document.getElementById('contactForm').reset();
+            });
+        }
+
+        function attachPropertyEventListeners() {
+            document.querySelectorAll('.details-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(e.target.dataset.id);
+                    showPropertyDetails(id);
+                });
+            });
+            
+            document.querySelectorAll('.favorite-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.dataset.id);
+                    toggleFavorite(id);
+                    btn.classList.toggle('active');
+                });
+            });
+        }
+
+        function handleSearch(e) {
+            const query = e.target.value.toLowerCase().trim();
+            
+            if (!query) {
+                filteredProperties = [...properties];
+            } else {
+                filteredProperties = properties.filter(prop =>
+                    prop.title.toLowerCase().includes(query) ||
+                    prop.district.toLowerCase().includes(query) ||
+                    prop.address.toLowerCase().includes(query)
+                );
+            }
+            
+            renderProperties(filteredProperties);
+        }
+
+        function applyFilters() {
+            const districtFilter = document.getElementById('districtFilter').value;
+            const priceSort = document.getElementById('priceSort').value;
+            
+            let filtered = [...properties];
+            
+            if (districtFilter) {
+                filtered = filtered.filter(prop => prop.district === districtFilter);
+            }
+            
+            if (priceSort === 'low-high') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (priceSort === 'high-low') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+            
+            filteredProperties = filtered;
+            renderProperties(filteredProperties);
+            closeFilterPanel();
+        }
+
+        function resetFilters() {
+            document.getElementById('districtFilter').value = '';
+            document.getElementById('priceSort').value = '';
+            filteredProperties = [...properties];
+            renderProperties(filteredProperties);
+            closeFilterPanel();
+        }
+
+        function sortProperties(sortType) {
+            let sorted = [...filteredProperties];
+            
+            switch(sortType) {
+                case 'price-low':
+                    sorted.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    sorted.sort((a, b) => b.price - a.price);
+                    break;
+                case 'newest':
+                default:
+                    sorted = [...filteredProperties];
+                    break;
+            }
+            
+            filteredProperties = sorted;
+            renderProperties(filteredProperties);
+        }
+
+        function closeFilterPanel() {
+            document.getElementById('filterPanel').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showPropertyDetails(id) {
+            const property = properties.find(p => p.id === id);
+            if (!property) return;
+            
+            const modal = document.getElementById('propertyModal');
+            const modalBody = document.getElementById('modalBody');
+            
+            const featuresHTML = property.features.map(f => `
+                <div class="details-feature">
+                    <i class="fas fa-check"></i>
+                    <div>
+                        <h4>${f}</h4>
+                    </div>
+                </div>
+            `).join('');
+            
+            modalBody.innerHTML = `
+                <div class="property-gallery">
+                    <i class="fas fa-home"></i>
+                </div>
+                
+                <div class="property-details-content">
+                    <div class="property-details-text">
+                        <h2>${property.title}</h2>
+                        <div class="property-details-price">${formatPrice(property.price)}</div>
+                        <p>${property.description}</p>
+                        
+                        <div class="details-features">
+                            <div class="details-feature">
+                                <i class="fas fa-door-open"></i>
+                                <div>
+                                    <h4>Xonalar</h4>
+                                    <p>${property.rooms} ta</p>
+                                </div>
+                            </div>
+                            <div class="details-feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <div>
+                                    <h4>Maydoni</h4>
+                                    <p>${property.size} m²</p>
+                                </div>
+                            </div>
+                            <div class="details-feature">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h4>Tuman</h4>
+                                    <p>${property.district}</p>
+                                </div>
+                            </div>
+                            <div class="details-feature">
+                                <i class="fas fa-road"></i>
+                                <div>
+                                    <h4>Manzil</h4>
+                                    <p>${property.address}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h3 style="margin-top: 30px; margin-bottom: 20px; color: var(--primary);">Qo'shimcha xususiyatlar</h3>
+                        ${featuresHTML}
+                        
+                        <div class="map-placeholder">
+                            <i class="fas fa-map"></i>
+                            <span style="margin-left: 10px;">Xarita joylashuvi</span>
+                        </div>
+                    </div>
+                    
+                    <div class="details-sidebar">
+                        <h4>Aloqa ma'lumotlari</h4>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <p>${property.phone}</p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>${property.address}</p>
+                        </div>
+                        <button class="contact-btn">
+                            <i class="fas fa-phone"></i> Qo'ng'iroq qilish
+                        </button>
+                        <button class="contact-btn" style="background: var(--accent); margin-top: 10px;">
+                            <i class="fas fa-envelope"></i> Xabar yuborish
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            document.getElementById('modalClose').addEventListener('click', closeModal);
+        }
+
+        function closeModal() {
+            document.getElementById('propertyModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('propertyModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('propertyModal')) {
+                closeModal();
+            }
+        });
+
+        function toggleFavorite(id) {
+            const index = favorites.indexOf(id);
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(id);
+            }
+            saveFavorites();
+        }
+
+        function saveFavorites() {
+            localStorage.setItem('uyMarketFavorites', JSON.stringify(favorites));
+        }
+
+        function loadFavorites() {
+            const saved = localStorage.getItem('uyMarketFavorites');
+            if (saved) {
+                favorites = JSON.parse(saved);
+            }
+        }
+
+        function formatPrice(price) {
+            if (price >= 1000000) {
+                return (price / 1000000).toFixed(0) + 'M';
+            }
+            return price.toLocaleString('uz-UZ');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeFilterPanel();
+            }
+        });
+    </script>
+</body>
+</html>
